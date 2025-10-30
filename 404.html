@@ -1,0 +1,460 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>404 — Página en mantenimiento</title>
+
+  <style>
+
+    :root {
+
+      --bg: #0f1115;
+
+      --card: #151922;
+
+      --text: #e7e9ee;
+
+      --muted: #9aa3b2;
+
+      --accent: #4cc9f0;
+
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+
+
+    body {
+
+      margin: 0;
+
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+      background: transparent;
+
+      color: var(--text);
+
+      display: grid;
+
+      place-items: center;
+
+      padding: 24px;
+
+    }
+
+
+
+    /* 🌌 Fondo fijo (NO MODIFICADO) */
+
+    .background {
+
+      position: fixed;
+
+      top: 0; left: 0;
+
+      width: 100%; height: 100%;
+
+      background:
+
+        url('/resources/404-bg.png') center center no-repeat,
+
+        radial-gradient(1200px 600px at 10% -10%, rgba(76,201,240,.15), transparent 60%),
+
+        radial-gradient(900px 500px at 110% 110%, rgba(173,94,230,.12), transparent 60%),
+
+        var(--bg);
+
+      background-size: cover, auto, auto, auto;
+
+      background-attachment: fixed;
+
+      z-index: -1;
+
+    }
+
+
+
+    .card {
+
+      width: min(720px, 100%);
+
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+
+      border: 1px solid rgba(255,255,255,.08);
+
+      border-radius: 20px;
+
+      box-shadow: var(--shadow);
+
+      backdrop-filter: blur(6px);
+
+      padding: 28px;
+
+      text-align: center;
+
+    }
+
+
+
+    .code {
+
+      font-weight: 900;
+
+      font-size: clamp(72px, 12vw, 160px);
+
+      line-height: .85;
+
+      letter-spacing: -2px;
+
+      margin: 4px 0 12px;
+
+      color: var(--text);
+
+      animation: breathe 4s ease-in-out infinite;
+
+      text-shadow: 0 2px 0 rgba(0,0,0,.15), 0 18px 60px rgba(76,201,240,.25);
+
+    }
+
+
+
+    @keyframes breathe {
+
+      0%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
+
+      50%      { transform: translateY(-2px) scale(1.01); filter: brightness(1.08); }
+
+    }
+
+
+
+    .badge {
+
+      display: inline-block;
+
+      padding: 6px 12px;
+
+      border-radius: 999px;
+
+      background: rgba(76,201,240,.12);
+
+      border: 1px solid rgba(76,201,240,.35);
+
+      color: var(--accent);
+
+      font-weight: 600;
+
+      font-size: 14px;
+
+      margin-bottom: 8px;
+
+    }
+
+
+
+    p {
+
+      margin: 8px 0 18px;
+
+      color: var(--muted);
+
+      font-size: clamp(15px, 2.6vw, 18px);
+
+    }
+
+
+
+    .actions {
+
+      display: flex;
+
+      gap: 12px;
+
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      margin-top: 10px;
+
+    }
+
+
+
+    a.button {
+
+      text-decoration: none;
+
+      color: var(--text);
+
+      background: #1a2030;
+
+      border: 1px solid rgba(255,255,255,.1);
+
+      padding: 12px 16px;
+
+      border-radius: 12px;
+
+      font-weight: 600;
+
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+
+    }
+
+    a.button:hover { transform: translateY(-1px); border-color: rgba(76,201,240,.5); }
+
+
+
+    a.button.primary {
+
+      background: linear-gradient(180deg, #2b78e4, #1f5fb9);
+
+      border-color: rgba(255,255,255,.12);
+
+    }
+
+
+
+    .hint {
+
+      margin-top: 16px;
+
+      font-size: 13px;
+
+      color: #8a93a4;
+
+    }
+
+
+
+    /* Barra superior desplazable */
+
+    .barra-superior {
+
+      position: fixed;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      background: #222;
+
+      color: white;
+
+      overflow: hidden;
+
+      white-space: nowrap;
+
+      padding: 10px 0;
+
+      font-size: 18px;
+
+      z-index: 5;
+
+    }
+
+
+
+    .texto-desplazable {
+
+      display: inline-block;
+
+      padding-left: 100%;
+
+      animation: deslizar 15s linear infinite;
+
+    }
+
+
+
+    @keyframes deslizar {
+
+      0% { transform: translateX(0); }
+
+      100% { transform: translateX(-100%); }
+
+    }
+
+
+
+    body {
+
+      margin-top: 50px; /* para que no tape el contenido */
+
+    }
+
+
+
+    /* ================================
+
+       👇 Mejora RESPONSIVE añadida
+
+       (sin tocar el background)
+
+       ================================ */
+
+
+
+    /* Safe areas (iPhone notch / Android cutouts) */
+
+    @supports (padding: max(0px)) {
+
+      body {
+
+        padding-top: max(24px, env(safe-area-inset-top));
+
+        padding-left: max(24px, env(safe-area-inset-left));
+
+        padding-right: max(24px, env(safe-area-inset-right));
+
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+
+      }
+
+      .barra-superior { padding-top: max(10px, env(safe-area-inset-top)); }
+
+    }
+
+
+
+    /* Móviles medianos y chicos */
+
+    @media (max-width: 640px) {
+
+      .card { padding: 20px 18px; border-radius: 16px; }
+
+      .badge { font-size: 13px; padding: 5px 10px; }
+
+      .actions { gap: 10px; }
+
+      a.button { padding: 11px 14px; border-radius: 10px; }
+
+      .barra-superior { font-size: 16px; }
+
+    }
+
+
+
+    /* Móviles muy pequeños (320–360px) */
+
+    @media (max-width: 380px) {
+
+      .card { padding: 18px 14px; }
+
+      .code { font-size: clamp(64px, 18vw, 120px); letter-spacing: -1px; }
+
+      .barra-superior { font-size: 15px; }
+
+      .texto-desplazable { animation-duration: 18s; } /* menos velocidad para lectura */
+
+    }
+
+
+
+    /* Alturas bajas (teclado abierto / landscape) */
+
+    @media (max-height: 520px) {
+
+      body { padding: 16px; }
+
+      .card { padding: 18px; }
+
+      .code { font-size: clamp(56px, 10vh, 120px); }
+
+      p { margin: 6px 0 14px; }
+
+      .hint { margin-top: 10px; }
+
+    }
+
+
+
+    /* Ultra-wide y desktop grandes */
+
+    @media (min-width: 1440px) {
+
+      .card { width: min(820px, 80vw); }
+
+      .code { text-shadow: 0 3px 0 rgba(0,0,0,.18), 0 26px 80px rgba(76,201,240,.25); }
+
+    }
+
+
+
+    /* Respeto a usuarios con reduced motion */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .texto-desplazable { animation: none; }
+
+      .code { animation: none; }
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body>
+
+  <!-- 🌌 Fondo detrás (NO MODIFICADO) -->
+
+  <div class="background"></div>
+
+
+
+  <!-- Barra desplazable -->
+
+  <div class="barra-superior">
+
+    <div class="texto-desplazable">
+
+      <b>📧 Contáctanos:</b> willow.academy.edu@gmail.com 🚧
+
+    </div>
+
+  </div>
+
+
+
+  <main class="card" role="main" aria-label="Página no encontrada">
+
+    <div class="badge" aria-hidden="true">Página en mantenimiento</div>
+
+    <h1 class="code"><strong>404</strong></h1>
+
+    <p>
+      Ups… no encontramos esta página. Estamos realizando tareas de mantenimiento y mejoras.
+
+      Vuelve más tarde o regresa al área de juegos.
+    </p>
+
+    <div class="actions">
+
+      <a class="button primary" href="index.html" aria-label="Ir a la página de juegos">Regresar</a>
+
+      <a class="button" href="javascript:location.reload()" aria-label="Reintentar">Reintentar</a>
+
+    </div>
+
+    <div class="hint">Si el problema persiste, contacta al administrador del sitio.</div>
+
+  </main>
+
+</body>
+
+</html>
+

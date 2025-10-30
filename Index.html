@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title data-i18n="title">Willow Academy</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="modal-mini.css">
+  <link rel="icon" href="/resources/icon.ico">
+  <script>
+(function(){
+  // Solo si estamos dentro de un iframe (es decir, cargados desde /preview)
+  if (window.top !== window) {
+    const topDoc = window.top.document;
+    let link = topDoc.querySelector("link[rel~='icon']");
+    if (!link) {
+      link = topDoc.createElement("link");
+      link.rel = "icon";
+      topDoc.head.appendChild(link);
+    }
+    link.type = "image/x-icon";
+    link.href = "/resources/icon.ico?v=6"; // <-- usa tu icono real
+  }
+})();
+</script>
+
+  <!-- Remix Icon for modal icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+  <div class="background"></div>
+
+  <!-- HEADER = MENÚ SUPERIOR -->
+<header>
+  <div class="logo">
+    <img src="/resources/www.jpg" alt="Ícono de árbol"/>
+  </div>
+
+  <button id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">
+    <i class="ri-menu-3-line"></i>
+  </button>
+
+  <div id="menu-panel" hidden>
+    <div class="menu-row">
+      <select id="lang-select">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ru">Русский</option>
+      </select>
+      <input type="search" id="site-search" placeholder="Buscar..." data-i18n-placeholder="search_placeholder">
+    </div>
+
+    <nav class="menu-actions">
+      <button id="btn-login" data-i18n="menu_login">Iniciar Sesión</button>
+      <button id="btn-register" data-i18n="menu_register">Crear Cuenta</button>
+      <button id="btn-parents-nav" onclick="loadPage('parent.html')" data-i18n="menu_parents" style="display:none;">Para Padres</button>
+      <button id="btn-logout" class="hidden" data-i18n="menu_logout">Cerrar Sesión</button>
+    </nav>
+  </div>
+</header>
+
+  <!--
+  <main id="game-screen">
+    <div id="dynamic-content">
+      <div id="game-placeholder" data-i18n="select_game">Selecciona un juego del menú</div>
+    </div>
+  </main>
+-->
+
+<h1> <center>Selecciona un juego</center></h1>
+
+<div class="menu-juegos">
+  <div class="juego" onclick="location.href='/games/math.html'">
+    <img src="/resources/img_gs/math.png" alt="Matemáticas">
+    <span>Matemáticas</span>
+  </div>
+
+  <div class="juego" onclick="location.href='/games/english.html'">
+    <img src="/resources/img_gs/eng.png" alt="Inglés">
+    <span>Inglés</span>
+  </div>
+
+  <div class="juego" onclick="location.href='/games/spanish.html'">
+    <img src="/resources/img_gs/esp.png" alt="Español">
+    <span>Español</span>
+  </div>
+
+  <div class="juego" onclick="location.href='/games/memory.html'">
+    <img src="/resources/img_gs/mem.png" alt="Memoria">
+    <span>Memoria</span>
+  </div>
+
+  <div class="juego" onclick="location.href='404.html'">
+    <img src="/resources/img_gs/sci.png" alt="Ciencias">
+    <span>Ciencias</span>
+  </div>
+
+  <div class="juego" onclick="location.href='404.html'">
+    <img src="/resources/img_gs/art.png" alt="Artes">
+    <span>Artes</span>
+  </div>
+
+  <div class="juego" onclick="location.href='404.html'">
+    <img src="/resources/img_gs/ed.png" alt="Educación Física">
+    <span>Educación Física</span>
+  </div>
+
+  <div class="juego" onclick="location.href='/games/tech_kids.html'">
+    <img src="/resources/img_gs/tec.png" alt="Tecnología">
+    <span>Tecnología</span>
+  </div>
+</div>
+
+
+  <footer>
+    <p>&#xAE; <span data-i18n="footer_copyright">2025 Willow Academy</span></p>
+    <br>
+    <span id="last-update"></span>
+  </footer>
+
+  <!-- MODALES DE LOGIN Y REGISTRO MODERNOS -->
+  <div class="modal-bg" id="modal-bg">
+    <!-- Modal de registro -->
+    <div class="modal" id="registerModal">
+      <button class="close-modal" id="closeModalBtn" aria-label="Cerrar modal"><i class="ri-close-line"></i></button>
+      <h2>Crea tu cuenta</h2>
+      <form id="regForm" autocomplete="off">
+        <div class="profile-section">
+          <div class="profile-image-container" id="profileImageContainer">
+            <span class="user-icon" id="userIcon">
+              <svg height="82" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="8" r="4" stroke="#79b04a" stroke-width="2" fill="#fffde7"/>
+                <ellipse cx="12" cy="17" rx="7" ry="5" stroke="#d7a86e" stroke-width="2" fill="#fffde7"/>
+              </svg>
+            </span>
+            <img src="" alt="Foto de perfil" id="profileImg" style="display:none;">
+            <div class="edit-overlay" id="editOverlay">
+              <span class="edit-icon"><i class="ri-pencil-line"></i></span>
+            </div>
+            <input type="file" accept="image/*" id="profileInput" style="display:none;">
+            <div class="profile-image-hint"><i class="ri-image-add-line"></i> Selecciona una foto de perfil</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <span class="input-icon"><i class="ri-mail-line"></i></span>
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" class="input" placeholder="ejemplo@correo.com" required>
+          <button type="button" id="verifyBtn" class="verify-btn" disabled>Verificar correo</button>
+          <div class="msg-verificado" id="verificadoMsg" style="display:none;">
+            ¡Se ha enviado el código de verificación de 6 dígitos!
+          </div>
+          <div class="code-inputs" id="codeInputs" style="display:none;">
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" pattern="\d*" autocomplete="one-time-code">
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" pattern="\d*" autocomplete="one-time-code">
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" pattern="\d*" autocomplete="one-time-code">
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" pattern="\d*" autocomplete="one-time-code">
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" pattern="\d*" autocomplete="one-time-code">
+            <input type="text" maxlength="1" class="code-digit" inputmode="numeric" pattern="\d*" autocomplete="one-time-code">
+          </div>
+          <div class="msg-correcto" id="correoVerificadoMsg" style="display:none;">
+            ¡Correo verificado exitosamente!
+          </div>
+        </div>
+        <div class="form-group">
+          <span class="input-icon"><i class="ri-user-line"></i></span>
+          <label for="username">Nombre de usuario</label>
+          <input type="text" id="username" class="input" placeholder="Tu usuario" required>
+        </div>
+        <div class="form-group">
+          <span class="input-icon"><i class="ri-calendar-line"></i></span>
+          <label for="birthdate">Fecha de nacimiento</label>
+          <input type="date" id="birthdate" class="input" required>
+        </div>
+        <button type="submit" class="registro-btn" id="registroBtn" disabled>Registrarme</button>
+        <div class="fa2-group">
+          <input type="checkbox" id="fa2" class="fa2-switch">
+          <label for="fa2" class="fa2-label">Activar 2A</label>
+        </div>
+        <div class="msg-error" id="registerError"></div>
+      </form>
+    </div>
+    <!-- Modal para contraseña -->
+    <div class="modal-password" id="modalPassword" style="display:none;">
+      <button class="close-modal" id="closePasswordBtn" aria-label="Cerrar modal"><i class="ri-close-line"></i></button>
+      <h2>Elige tu contraseña</h2>
+      <form id="passwordForm" autocomplete="off">
+        <div class="form-group">
+          <span class="input-icon"><i class="ri-lock-line"></i></span>
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" class="input-password" placeholder="Contraseña" required minlength="6">
+        </div>
+        <div class="form-group">
+          <span class="input-icon"><i class="ri-lock-password-line"></i></span>
+          <label for="password2">Confirmar contraseña</label>
+          <input type="password" id="password2" class="input-password" placeholder="Confirma contraseña" required minlength="6">
+        </div>
+        <button type="submit" class="set-password-btn" id="setPasswordBtn">Guardar contraseña</button>
+        <div class="msg-error" id="passwordError"></div>
+      </form>
+    </div>
+    <!-- Modal para login -->
+    <div class="modal-login" id="modalLogin" style="display:none;">
+      <button class="close-modal" id="closeLoginBtn" aria-label="Cerrar modal"><i class="ri-close-line"></i></button>
+      <h2>Iniciar sesión</h2>
+      <form id="loginForm" autocomplete="off">
+        <div class="form-group">
+          <span class="input-icon"><i class="ri-mail-line"></i></span>
+          <label for="loginEmail">Correo electrónico</label>
+          <input type="email" id="loginEmail" class="input" placeholder="ejemplo@correo.com" required>
+        </div>
+        <div class="form-group">
+          <span class="input-icon"><i class="ri-lock-line"></i></span>
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" class="input-password" placeholder="Contraseña" required>
+        </div>
+        <button type="submit" class="login-btn" id="loginBtn">Ingresar</button>
+        <div class="msg-error" id="loginError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts de la app -->
+  <script src="i18n.js"></script>
+  <script src="flags.js"></script>
+  <script src="search.js"></script>
+  <script src="auth-parent-child.js"></script>
+  <script src="auth-mini.js"></script>
+  <script src="game.js"></script>
+  <script src="/js_global/games-icons.js"></script>
+  <script src="graphs.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ <script>
+(function () {
+  const toggle = document.getElementById('menu-toggle');
+  const panel  = document.getElementById('menu-panel');
+
+  if (!toggle || !panel) {
+    console.warn('No se encontró #menu-toggle o #menu-panel. Revisa el HTML del header.');
+    return;
+  }
+
+  function openPanel() {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    panel.setAttribute('aria-hidden', 'false');
+  }
+  function closePanel() {
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    panel.setAttribute('aria-hidden', 'true');
+  }
+  function isOpen() {
+    return !panel.hidden;
+  }
+
+  // Toggle al hacer clic en el botón
+  toggle.addEventListener('click', () => (isOpen() ? closePanel() : openPanel()));
+
+  // Cerrar con clic afuera
+  document.addEventListener('click', (e) => {
+    if (!isOpen()) return;
+    const within = panel.contains(e.target) || toggle.contains(e.target);
+    if (!within) closePanel();
+  });
+
+  // Cerrar con ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) closePanel();
+  });
+
+  // Si entras con teclado, enfoca el primer control del panel
+  panel.addEventListener('transitionend', () => {
+    if (isOpen()) {
+      const first = panel.querySelector('input, select, button, a, [tabindex]:not([tabindex="-1"])');
+      first && first.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

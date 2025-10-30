@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title data-i18n="title_create_acount">Crear Cuenta</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="form-wrapper">
+  <section id="register-section">
+    <h2 data-i18n="auth_register_title">Crear Cuenta</h2>
+    <form id="register-form">
+      <label data-i18n="label_contact">Correo o Teléfono:</label>
+      <input type="text" id="reg-contact" required /><br />
+      <button type="button" id="reg-verify-contact" data-i18n="btn_verify">Enviar código</button><br />
+
+      <label data-i18n="label_dob">Fecha de Nacimiento:</label>
+      <input type="date" id="reg-dob" required /><br />
+
+      <label data-i18n="label_username">Usuario:</label>
+      <input type="text" id="reg-username" required /><br />
+
+      <label data-i18n="label_profile_img">Imagen de Perfil:</label>
+      <input type="file" id="reg-profile-img" accept="image/*" /><br />
+
+      <label><input type="checkbox" id="reg-2fa-secondary" />
+        <span data-i18n="2fa_option">Activar 2FA</span>
+      </label><br />
+
+      <button type="submit" data-i18n="btn_register">Crear Cuenta</button>
+    </form>
+    <p>
+      <a href="#" onclick="loadPage('login.html')" data-i18n="link_to_login">¿Ya tienes cuenta? Inicia Sesión</a>
+    </p>
+  </section>
+</div>
+
+  <script src="auth-mini.js"></script>
+  <script>
+    initRegister(); // Activa funciones del registro al cargar por separado
+  </script>
+</body>
+</html>

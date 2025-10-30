@@ -1,0 +1,48 @@
+<!-- games.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juegos | Willow Academy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- 🌳 Fondo fijo detrás de todo -->
+<div class="background"></div>
+
+<style>
+  /* 🌳 Bloque de fondo fijo con imagen + degradado */
+  .background {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      url('/resources/bosque-bg.jpg') center center no-repeat,
+      linear-gradient(135deg, #89f7fe, #66a6ff);
+    background-size: cover, cover;
+    background-attachment: fixed;
+    z-index: -1;
+  }
+</style>
+
+
+  <h1> <center>Selecciona un juego</center></h1>
+
+  <div class="menu-juegos">
+      <center>
+    <button onclick="location.href='/games/math.html'">🍎 Matematicas</button>
+    <button onclick="location.href='/games/english.html'">💬 Ingles</button>
+    <button onclick="location.href='/games/spanish.html'">👁‍🗨 Español</button>
+    <button onclick="location.href='/games/memory.html'">🧠 Memoria</button>
+    <button onclick="location.href='404.html'">🥼 Ciencias</button>
+    <button onclick="location.href='404.html'">🎨 Artes</button>
+    <button onclick="location.href='404.html'">💪🏼 Educacion Fisica</button>
+    <button onclick="location.href='/games/tech_kids.html'">🖥 Tecnologia</button>
+    </center>
+  </div>
+
+  <iframe id="gameFrame" src="" frameborder="0" width="100%" height="500px"></iframe>
+
+  <script src="#"></script>
+</body>
+</html>

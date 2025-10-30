@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title data-i18n="title_sing_in">Iniciar Sesión</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="form-wrapper">
+  <section id="login-section">
+    <h2 data-i18n="auth_login_title">Iniciar Sesión</h2>
+    <form id="login-form">
+      <label data-i18n="label_contact">Correo o Teléfono:</label>
+      <input type="text" id="login-contact" required /><br />
+      <label><input type="checkbox" id="login-2fa" /> <span data-i18n="label_2fa">Usar 2FA</span></label><br />
+      <button type="submit" data-i18n="btn_login">Entrar</button>
+    </form>
+    <p>
+      <a href="#" onclick="loadPage('register.html')" data-i18n="link_to_register">¿No tienes cuenta? Regístrate</a>
+    </p>
+  </section>
+</div>
+
+  <script src="auth-mini.js"></script>
+  <script>
+    initLogin(); // Activa funciones del login al cargar por separado
+  </script>
+</body>
+</html>
